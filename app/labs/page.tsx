@@ -4,6 +4,8 @@ import prisma from '@/app/utils/prisma'
 import { Product } from '@/app/products/components/Product'
 import { pageMetadata } from '@/app/lib/site'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata = pageMetadata({
   title: 'Labs',
   description: 'Experimental products and tools from Spencer Pope.',

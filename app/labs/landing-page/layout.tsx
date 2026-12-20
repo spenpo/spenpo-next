@@ -3,6 +3,8 @@ import prisma from '@/app/utils/prisma'
 import { ShoppingCartContextProvider } from '@/app/context/shoppingCart'
 import { pageMetadata, SITE_DESCRIPTION } from '@/app/lib/site'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata(): Promise<Metadata> {
   const product = await prisma.product.findFirst({
     where: {

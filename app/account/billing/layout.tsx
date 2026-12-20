@@ -4,6 +4,8 @@ import { BillingNav } from './components/BillingNav'
 import { WrongAccountBanner } from './components/WrongAccountBanner'
 import { noIndexMetadata } from '@/app/lib/site'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata = noIndexMetadata('Billing')
 
 export default function BillingLayout({

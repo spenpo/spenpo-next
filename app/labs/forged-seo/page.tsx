@@ -10,6 +10,8 @@ import { ContactForm } from '@/app/contact/components/ContactForm'
 import { NewsletterSubscribe } from '@/app/components/NewsletterSubscribe'
 import { pageMetadata, SITE_DESCRIPTION } from '@/app/lib/site'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata(): Promise<Metadata> {
   const product = await prisma.product.findFirst({
     where: {

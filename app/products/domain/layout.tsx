@@ -3,6 +3,8 @@ import { pageMetadata, SITE_DESCRIPTION } from '@/app/lib/site'
 import prisma from '@/app/utils/prisma'
 import { Metadata } from 'next'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata(): Promise<Metadata> {
   const product = await prisma.product.findFirst({
     where: {
