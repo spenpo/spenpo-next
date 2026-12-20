@@ -1,0 +1,3 @@
+kind: Added
+body: Add sharp so Next.js uses it for production image optimization instead of squoosh
+time: 2026-12-20T13:55:00Z

@@ -1,0 +1,3 @@
+kind: Changed
+body: Upgrade Next.js and eslint-config-next from 14.1.0 to 14.2.35 (patched December 2025 RSC advisories)
+time: 2026-12-20T13:55:00Z
