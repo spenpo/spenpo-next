@@ -1,0 +1,3 @@
+kind: Fixed
+body: Stop telling Googlebot not to follow links (copied Next.js metadata example) and add canonical URLs, robots.ts, sitemap coverage, llms.txt, and JSON-LD
+time: 2026-12-20T13:40:00Z

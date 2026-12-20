@@ -1,0 +1,28 @@
+# spenpo.com
+
+> Spencer Pope is an independent technologist specializing in full-stack and DevOps consulting for lean teams who want to move faster, smarter, and with less friction.
+
+## About
+- Site: https://spenpo.com
+- Person: Spencer Pope
+- Location: Shanghai (remote worldwide)
+- Contact: https://spenpo.com/contact
+- Consulting: https://spenpo.com/consulting
+
+## Primary pages
+- Home: https://spenpo.com/
+- About: https://spenpo.com/about
+- Consulting: https://spenpo.com/consulting
+- Now: https://spenpo.com/now
+- Blog: https://spenpo.com/blog
+- Books: https://spenpo.com/books
+- Projects: https://spenpo.com/projects
+- Resume: https://spenpo.com/resume
+- Labs: https://spenpo.com/labs
+- Forged SEO: https://spenpo.com/labs/forged-seo
+- Managed SEO: https://spenpo.com/managed-seo
+- Privacy policy: https://spenpo.com/privacy-policy
+
+## Feeds
+- Forged SEO RSS: https://spenpo.com/api/feeds/forged-seo
+- Sitemap: https://spenpo.com/sitemap.xml

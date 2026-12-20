@@ -6,6 +6,14 @@ import { RobotError } from '../components/RobotError'
 import { PaginationControls } from './components/PaginationControls'
 import { PageProps } from '../types/app'
 import { CategoryList } from './components/CategoryList'
+import { pageMetadata } from '@/app/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'Blog',
+  description:
+    'Writing about software, systems, and the habits that make work sustainable.',
+  path: '/blog',
+})
 
 export default async function Blog({ searchParams }: PageProps) {
   const page = Number(searchParams.page) || 1

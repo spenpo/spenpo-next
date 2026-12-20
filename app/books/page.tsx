@@ -9,11 +9,13 @@ import { OneThingLayout } from '../components/OneThingLayout'
 import { RobotError } from '../components/RobotError'
 import { PageProps } from '../types/app'
 import Image from 'next/image'
+import { pageMetadata } from '@/app/lib/site'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Books',
   description: 'Book reviews with Bookshop.org affiliate links.',
-}
+  path: '/books',
+})
 
 export default async function BooksPage({ searchParams }: PageProps) {
   const page = Number(searchParams.page) || 1

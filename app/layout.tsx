@@ -9,36 +9,35 @@ import { UnAuthContextProvider } from './context/unAuth'
 import { MenuContextProvider } from './components/Menu'
 import Script from 'next/script'
 import { WP_CHILD_THEME_RESOURCES } from './constants/blog'
+import { JsonLd } from './components/JsonLd'
+import {
+  INDEXABLE_ROBOTS,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  TWITTER_HANDLE,
+  structuredData,
+} from './lib/site'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Spencer Pope'
-  const description = 'Developer & Entrepreneur'
-
   return {
-    metadataBase: new URL(`https://spenpo.com`),
-    title,
-    description,
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: SITE_TITLE,
+      template: '%s | Spencer Pope',
+    },
+    description: SITE_DESCRIPTION,
+    alternates: { canonical: SITE_URL },
     openGraph: {
-      title,
-      description,
-      url: `https://spenpo.com`,
-      siteName: 'spenpo.com',
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      url: SITE_URL,
+      siteName: SITE_NAME,
       locale: 'en_US',
       type: 'website',
     },
-    robots: {
-      index: true,
-      follow: true,
-      nocache: true,
-      googleBot: {
-        index: true,
-        follow: false,
-        noimageindex: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: INDEXABLE_ROBOTS,
     icons: {
       icon: '/favicon.ico',
       shortcut: '/favicon.ico',
@@ -50,9 +49,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title,
-      description,
-      creator: '@s_pop3',
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      creator: TWITTER_HANDLE,
     },
   }
 }
@@ -75,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body style={{ margin: 0 }} suppressHydrationWarning>
+        <JsonLd data={structuredData()} />
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <NextAuthProvider>
             <UnAuthContextProvider>

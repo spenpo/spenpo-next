@@ -2,6 +2,13 @@ import { Unstable_Grid2, Stack, Typography } from '@mui/material'
 import React from 'react'
 import prisma from '@/app/utils/prisma'
 import { Product } from '@/app/products/components/Product'
+import { pageMetadata } from '@/app/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'Labs',
+  description: 'Experimental products and tools from Spencer Pope.',
+  path: '/labs',
+})
 
 export default async function Products() {
   const products = await prisma.product.findMany({ where: { hide: false } }).then((products) => products.sort((a) => a.name === "Forged SEO" ? -1 : 1))

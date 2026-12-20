@@ -2,6 +2,13 @@ import React from 'react'
 import { Stack, Typography } from '@mui/material'
 import Link from 'next/link'
 import { WP_REST_URI } from '../constants/blog'
+import { pageMetadata } from '@/app/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'Now',
+  description: 'What Spencer Pope is focused on right now.',
+  path: '/now',
+})
 
 const getPost = async () =>
   fetch(`${WP_REST_URI}/posts?tags=28&per_page=1`).then((res) => res.json())

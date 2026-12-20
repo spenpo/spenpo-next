@@ -7,6 +7,9 @@ import ChevronRight from '@mui/icons-material/ChevronRight'
 import { redirect } from 'next/navigation'
 import { Tabs } from '@/app/products/landing-page/components/Tabs'
 import { SiteCard } from '@/app/products/components/SiteCard'
+import { noIndexMetadata } from '@/app/lib/site'
+
+export const metadata = noIndexMetadata('My sites')
 
 type Metadata = {
   projectName: { vercelApp: string }

@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { PageProps } from '@/app/types/app'
 import { Metadata } from 'next'
 import { WP_REST_URI, WP_ROOT } from '@/app/constants/blog'
+import { pageMetadata } from '@/app/lib/site'
 
 type WpPost = {
   _embedded: {
@@ -69,26 +70,13 @@ export async function generateMetadata({
   const featuredImageUrl = getFeaturedImageUrl(post)
   const images = [featuredImageUrl || '/images/headshot.jpeg']
 
-  return {
+  return pageMetadata({
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      url: `https://spenpo.com/blog/${params.slug}`,
-      siteName: 'spenpo.com',
-      locale: 'en_US',
-      type: 'website',
-      images,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      creator: '@s_pop3',
-      images,
-    },
-  }
+    path: `/blog/${params.slug}`,
+    type: 'article',
+    images,
+  })
 }
 
 export default async function Post({ params }: PageProps) {
