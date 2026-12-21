@@ -6,6 +6,11 @@ import { CMS } from './components/CMS'
 import { PageProps } from '@/app/types/app'
 import { redirect } from 'next/navigation'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/products/landing-page/design')
+
+
 export default async function Home({ searchParams }: PageProps) {
   const session = await getServerSession(authOptions)
   const redisId = searchParams.cache ? String(searchParams.cache) : ''

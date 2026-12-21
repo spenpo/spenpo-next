@@ -9,6 +9,7 @@ import {
   getAffiliateIsbn,
   getBookCoverUrl,
 } from '@/app/constants/books'
+import { pageMetadata } from '@/app/lib/site'
 
 export async function generateMetadata({
   params,
@@ -24,19 +25,13 @@ export async function generateMetadata({
     `Review of ${title}`
   const cover = getBookCoverUrl(review)
 
-  return {
+  return pageMetadata({
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      url: `https://spenpo.com/books/${params.slug}`,
-      siteName: 'spenpo.com',
-      locale: 'en_US',
-      type: 'article',
-      images: cover ? [cover] : undefined,
-    },
-  }
+    path: `/books/${params.slug}`,
+    type: 'article',
+    images: cover ? [cover] : undefined,
+  })
 }
 
 export default async function BookReviewPage({ params }: PageProps) {

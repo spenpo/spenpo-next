@@ -1,6 +1,14 @@
 import React from 'react'
 import { Stack, Typography } from '@mui/material'
 import { WP_REST_URI } from '../constants/blog'
+import { pageMetadata } from '@/app/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'About',
+  description:
+    'About Spencer Pope, an independent full-stack and DevOps consultant based in Shanghai.',
+  path: '/about',
+})
 
 const getPost = async () =>
   fetch(`${WP_REST_URI}/pages?slug=about`).then((res) => res.json())

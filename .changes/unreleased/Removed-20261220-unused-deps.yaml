@@ -1,0 +1,3 @@
+kind: Removed
+body: Drop unused lodash, class-validator, and react-dropzone dependencies
+time: 2026-12-20T13:40:00Z

@@ -8,6 +8,13 @@ import prisma from '@/app/utils/prisma'
 import { redirect } from 'next/navigation'
 import { PageProps } from '@/app/types/app'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export function generateMetadata({ params }: { params: { appName: string; deploymentId: string } }) {
+  return routeCanonical(`/labs/landing-page/${params.appName}/deployments/${params.deploymentId}`)
+}
+
+
 export default async function Deployment({ params, searchParams }: PageProps) {
   const session = await getServerSession(authOptions)
   if (session) {

@@ -4,6 +4,9 @@ import React from 'react'
 import { PageProps } from '@/app/types/app'
 import { authSignInHref, firstSearchParam } from '@/app/utils/billingAuth'
 import { AuthCard } from '../components/AuthCard'
+import { noIndexMetadata } from '@/app/lib/site'
+
+export const metadata = noIndexMetadata('Check your email', '/auth/verify-request')
 
 export default function VerifyRequest({ searchParams }: PageProps) {
   const email = firstSearchParam(searchParams.email)

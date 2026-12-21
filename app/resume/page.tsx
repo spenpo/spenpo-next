@@ -2,6 +2,13 @@ import { Typography, Stack } from '@mui/material'
 import React from 'react'
 import Link from 'next/link'
 import { Resume } from './components/Resume'
+import { pageMetadata } from '@/app/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'Resume',
+  description: 'Resume for Spencer Pope, technical consultant.',
+  path: '/resume',
+})
 
 export default async function ResumePage() {
   const resumeReq = await fetch(`${process.env.WP_ROOT}/wp-json/spcv/v1/resume`)

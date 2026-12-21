@@ -11,6 +11,11 @@ import { AccountOverviewHero } from './components/AccountOverviewHero'
 import { BillingMismatchCard } from './components/BillingMismatchCard'
 import { PageProps } from '@/app/types/app'
 
+import { noIndexMetadata } from '@/app/lib/site'
+
+export const metadata = noIndexMetadata('Billing', '/account/billing')
+
+
 export default async function BillingPage({ searchParams }: PageProps) {
   const { session, billedEmail, mismatch } = await requireBillingPage(
     searchParams,

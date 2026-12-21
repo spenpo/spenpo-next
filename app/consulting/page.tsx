@@ -3,6 +3,14 @@ import { ContactForm } from '../contact/components/ContactForm'
 import { Stack, Typography } from '@mui/material'
 import { WP_ROOT, WP_REST_URI } from '../constants/blog'
 import styles from './consulting.module.css'
+import { pageMetadata } from '@/app/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'Consulting',
+  description:
+    'Full-stack and DevOps consulting for lean teams. Short-term projects, retainers, and technical strategy.',
+  path: '/consulting',
+})
 
 const getPost = async () =>
   fetch(`${WP_REST_URI}/pages?slug=consulting`).then((res) => res.json())

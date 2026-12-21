@@ -2,8 +2,11 @@ import React from 'react'
 import { Stack, Typography } from '@mui/material'
 import { WP_REST_URI, WP_ROOT } from './constants/blog'
 import backgroundImage from '@/images/background.png'
+import { routeCanonical } from './lib/site'
 
 import styles from './page.module.css'
+
+export const metadata = routeCanonical('/')
 
 const getPost = async () =>
   fetch(`${WP_REST_URI}/pages?slug=welcome`).then((res) => res.json())

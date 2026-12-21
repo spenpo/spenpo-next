@@ -9,6 +9,7 @@ import { MetadataProps, PageProps } from '@/app/types/app'
 import { Tabs } from '../components/Tabs'
 import { Metadata } from 'next'
 import { METADATA } from '@/app/constants/projects'
+import { pageMetadata, SITE_DESCRIPTION } from '@/app/lib/site'
 import { WP_REST_URI } from '@/app/constants/blog'
 import { projects } from '../components'
 
@@ -19,26 +20,12 @@ export async function generateMetadata({
   const description = METADATA[title]?.description
   const images = [METADATA[title]?.image || '/images/headshot.jpeg']
 
-  return {
+  return pageMetadata({
     title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url: `https://spenpo.com/projects/${params.id}`,
-      siteName: 'spenpo.com',
-      locale: 'en_US',
-      type: 'website',
-      images,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      creator: '@s_pop3',
-      images,
-    },
-  }
+    description: description || SITE_DESCRIPTION,
+    path: `/projects/${params.id}`,
+    images,
+  })
 }
 
 const Header: React.FC<{ children: ReactNode }> = ({ children }) => (

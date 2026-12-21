@@ -24,6 +24,13 @@ import { BillingMismatchCard } from '../components/BillingMismatchCard'
 import { invoiceStatusLabel } from '../components/statusLabels'
 import { PageProps } from '@/app/types/app'
 
+import { noIndexMetadata } from '@/app/lib/site'
+
+export function generateMetadata({ params }: { params: { invoiceId: string } }) {
+  return noIndexMetadata('Billing', `/account/billing/${params.invoiceId}`)
+}
+
+
 const STATUS_COLOR: Record<string, ChipProps['color']> = {
   draft: 'info',
   open: 'warning',

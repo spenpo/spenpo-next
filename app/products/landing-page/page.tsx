@@ -6,6 +6,11 @@ import { authOptions } from '@/app/constants/api'
 import { Tabs } from './components/Tabs'
 import { Overview } from './components/Overview'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/products/landing-page')
+
+
 export default async function LandingPageProduct() {
   const session = await getServerSession(authOptions)
   const latestVersionRes = await getProjectVersion('landing-template')
