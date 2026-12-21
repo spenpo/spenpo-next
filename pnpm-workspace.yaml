@@ -7,3 +7,4 @@ allowBuilds:
   argon2: true
   esbuild: set this to true or false
   prisma: true
+  sharp: true
