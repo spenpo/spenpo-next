@@ -8,8 +8,6 @@ export const dynamic = 'force-dynamic'
 
 export const metadata = noIndexMetadata('Billing')
 
-export const dynamic = 'force-dynamic'
-
 export default function BillingLayout({
   children,
 }: {
