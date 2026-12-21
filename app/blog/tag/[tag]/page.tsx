@@ -3,6 +3,28 @@ import { Box, Chip, Stack, Typography } from '@mui/material'
 import { PageProps } from '@/app/types/app'
 import { redirect } from 'next/navigation'
 import { WP_REST_URI } from '@/app/constants/blog'
+import { pageMetadata } from '@/app/lib/site'
+import { decodeHtmlEntities } from '@/app/utils/string'
+import { Metadata } from 'next'
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const tag = await fetch(`${WP_REST_URI}/tags/${params.tag}`).then((res) =>
+    res.json()
+  )
+  if (!tag?.name) {
+    return pageMetadata({
+      title: 'Blog',
+      description: 'Writing about software, systems, and work.',
+      path: '/blog',
+    })
+  }
+  const name = decodeHtmlEntities(tag.name)
+  return pageMetadata({
+    title: name,
+    description: `Posts tagged ${name} on spenpo.com.`,
+    path: `/blog/tag/${params.tag}`,
+  })
+}
 
 export default async function Tag({ params }: PageProps) {
   const tag = await fetch(`${WP_REST_URI}/tags/${params.tag}`).then((res) =>

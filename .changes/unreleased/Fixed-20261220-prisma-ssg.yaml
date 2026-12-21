@@ -1,0 +1,3 @@
+kind: Fixed
+body: Skip Prisma/Redis SSG so Vercel Preview can build after Accelerate shutdown (lazy clients + force-dynamic on Prisma routes)
+time: 2026-12-20T14:05:00Z

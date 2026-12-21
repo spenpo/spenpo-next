@@ -9,6 +9,11 @@ import { LandingSummary } from '@/app/products/landing-page/checkout/components/
 import { IncludedWithYourPurchase } from '@/app/products/components/IncludedWithYourPurchase'
 import { StripeCheckout } from '@/app/products/components/checkout/StripeCheckout'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/labs/landing-page/checkout')
+
+
 export default async function Checkout() {
   const s3 = process.env.AWS_LANDING_S3
   const session = await getServerSession(authOptions)

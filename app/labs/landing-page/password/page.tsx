@@ -8,6 +8,11 @@ import { redirect } from 'next/navigation'
 import { CheckoutBtn } from '@/app/products/landing-page/password/components/CheckoutBtn'
 import { PasswordForm } from '@/app/products/landing-page/password/components/PasswordForm'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/labs/landing-page/password')
+
+
 export default async function Password() {
   const session = await getServerSession(authOptions)
 

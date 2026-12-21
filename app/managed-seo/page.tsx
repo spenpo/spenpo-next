@@ -7,43 +7,15 @@ import { Metadata } from 'next'
 import styles from '../labs/forged-seo/page.module.css'
 import { ContactForm } from '@/app/contact/components/ContactForm'
 import { NewsletterSubscribe } from '@/app/components/NewsletterSubscribe'
+import { pageMetadata } from '@/app/lib/site'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = 'Managed SEO Strategy. Powered by ForgedSEO.'
-  const description =
-    'Get the Content Depth of an In-House Team at a Fraction of the Cost.'
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url: `https://spenpo.com/managed-seo`,
-      siteName: 'spenpo.com',
-      locale: 'en_US',
-      type: 'website',
-    },
-    robots: {
-      index: true,
-      follow: true,
-      nocache: true,
-      googleBot: {
-        index: true,
-        follow: false,
-        noimageindex: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      creator: '@s_pop3',
-    },
-  }
+  return pageMetadata({
+    title: 'Managed SEO Strategy. Powered by ForgedSEO.',
+    description:
+      'Get the Content Depth of an In-House Team at a Fraction of the Cost.',
+    path: '/managed-seo',
+  })
 }
 
 const getPost = async () =>

@@ -2,6 +2,13 @@ import { Box, Stack, Typography } from '@mui/material'
 import { ReactNode } from 'react'
 import { Tabs } from './components/Tabs'
 import { WP_REST_URI, WP_ROOT } from '../constants/blog'
+import { pageMetadata } from '@/app/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'Projects',
+  description: 'Selected software projects by Spencer Pope.',
+  path: '/projects',
+})
 
 const Header: React.FC<{ children: ReactNode }> = ({ children }) => (
   <Typography variant="h5" textAlign="center" border="solid .5px" height={34}>

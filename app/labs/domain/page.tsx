@@ -11,6 +11,11 @@ import { AppSelect, Order } from '@/app/products/domain/components/AppSelect'
 import redis from '@/app/utils/redis'
 import { redirect } from 'next/navigation'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/labs/domain')
+
+
 export default async function Buy({ searchParams }: PageProps) {
   const session = await getServerSession(authOptions)
   let orders: Order[] = []

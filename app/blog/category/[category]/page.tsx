@@ -4,6 +4,29 @@ import { PageProps } from '@/app/types/app'
 import { redirect } from 'next/navigation'
 import { WP_REST_URI } from '@/app/constants/blog'
 import { decodeHtmlEntities } from '@/app/utils/string'
+import { pageMetadata } from '@/app/lib/site'
+import { Metadata } from 'next'
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const category = await fetch(`${WP_REST_URI}/categories/${params.category}`).then(
+    (res) => res.json()
+  )
+  if (!category?.name) {
+    return pageMetadata({
+      title: 'Blog',
+      description: 'Writing about software, systems, and work.',
+      path: '/blog',
+    })
+  }
+  const name = decodeHtmlEntities(category.name)
+  return pageMetadata({
+    title: name,
+    description: `Posts in ${name} on spenpo.com.`,
+    path: `/blog/category/${params.category}`,
+  })
+}
 
 export default async function Category({ params }: PageProps) {
   const category = await fetch(`${WP_REST_URI}/categories/${params.category}`).then(

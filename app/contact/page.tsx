@@ -1,6 +1,13 @@
 import React, { Suspense } from 'react'
 import { ContactForm } from './components/ContactForm'
 import { Stack, Typography } from '@mui/material'
+import { pageMetadata } from '@/app/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'Contact',
+  description: 'Get in touch with Spencer Pope about consulting, SEO, or a project.',
+  path: '/contact',
+})
 
 export default function Home() {
   return (

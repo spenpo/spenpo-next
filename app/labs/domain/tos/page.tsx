@@ -1,6 +1,11 @@
 import React from 'react'
 import { Box, Stack, Typography } from '@mui/material'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/labs/domain/tos')
+
+
 export default async function Tos() {
   return (
     <Stack m={{ xs: 2, sm: 5 }} justifyContent="space-between" flex={1}>

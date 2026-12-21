@@ -10,6 +10,11 @@ import { SiteCard } from '@/app/products/components/SiteCard'
 import { WarningSummaryRow } from '@/app/products/components/checkout/Summary'
 import redis from '@/app/utils/redis'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/labs/domain/checkout')
+
+
 export default async function Checkout() {
   const session = await getServerSession(authOptions)
   let cache

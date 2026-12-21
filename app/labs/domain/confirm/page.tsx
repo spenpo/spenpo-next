@@ -14,6 +14,11 @@ import { SiteCard } from '@/app/products/components/SiteCard'
 import { Order } from '@/app/products/types'
 import { recursivelyFetchOrder } from '@/app/products/functions/recursivelyFetchOrder'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/labs/domain/confirm')
+
+
 type Metadata = {
   project: string
 }

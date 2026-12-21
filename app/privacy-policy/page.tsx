@@ -1,6 +1,13 @@
 import React from 'react'
 import { Stack, Typography } from '@mui/material'
 import { WP_REST_URI } from '../constants/blog'
+import { pageMetadata } from '@/app/lib/site'
+
+export const metadata = pageMetadata({
+  title: 'Privacy Policy',
+  description: 'Privacy policy for spenpo.com.',
+  path: '/privacy-policy',
+})
 
 const getPost = async () =>
   fetch(`${WP_REST_URI}/pages?slug=privacy`).then((res) => res.json())
