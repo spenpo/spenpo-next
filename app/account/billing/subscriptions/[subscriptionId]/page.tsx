@@ -8,6 +8,13 @@ import { SubscriptionManager } from '../../components/SubscriptionManager'
 import { BillingMismatchCard } from '../../components/BillingMismatchCard'
 import { PageProps } from '@/app/types/app'
 
+import { noIndexMetadata } from '@/app/lib/site'
+
+export function generateMetadata({ params }: { params: { subscriptionId: string } }) {
+  return noIndexMetadata('Subscription', `/account/billing/subscriptions/${params.subscriptionId}`)
+}
+
+
 export default async function SubscriptionDetailPage({
   params,
   searchParams,

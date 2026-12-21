@@ -63,6 +63,14 @@ export function canonicalUrl(path: string): string {
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 }
 
+export function routeCanonical(path: string) {
+  const url = canonicalUrl(path)
+  return {
+    alternates: { canonical: url },
+    openGraph: { url },
+  }
+}
+
 export function pageMetadata({
   title,
   description,
@@ -95,9 +103,24 @@ export function pageMetadata({
   }
 }
 
-export function noIndexMetadata(title: string) {
+/** Title and description for a layout that wraps more than one route. Canonicals belong on each page. */
+export function sectionMetadata(input: PageMetadataInput) {
+  const meta = pageMetadata(input)
+  const openGraph = { ...meta.openGraph }
+  delete openGraph.url
+  return {
+    title: meta.title,
+    description: meta.description,
+    openGraph,
+    twitter: meta.twitter,
+    robots: meta.robots,
+  }
+}
+
+export function noIndexMetadata(title: string, path?: string) {
   return {
     title,
+    ...(path ? routeCanonical(path) : {}),
     robots: NOINDEX_ROBOTS,
   }
 }

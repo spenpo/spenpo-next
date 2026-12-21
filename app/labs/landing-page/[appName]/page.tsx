@@ -22,6 +22,13 @@ import { DeploymentCard } from '@/app/components/DeploymentCard'
 import { NavBtns } from '@/app/products/landing-page/[appName]/components/NavBtns'
 import { authOptions } from '@/app/constants/api'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export function generateMetadata({ params }: { params: { appName: string } }) {
+  return routeCanonical(`/labs/landing-page/${params.appName}`)
+}
+
+
 export default async function SitePage({ params }: PageProps) {
   const session = await getServerSession(authOptions)
   let projectData

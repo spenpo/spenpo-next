@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import prisma from '@/app/utils/prisma'
 import { ShoppingCartContextProvider } from '@/app/context/shoppingCart'
-import { pageMetadata, SITE_DESCRIPTION } from '@/app/lib/site'
+import { sectionMetadata, SITE_DESCRIPTION } from '@/app/lib/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
   })
 
-  return pageMetadata({
+  return sectionMetadata({
     title: `${product?.name || 'Landing Page'} $0.${product?.price ?? ''}`,
     description: product?.description || SITE_DESCRIPTION,
     path: '/products/landing-page',

@@ -7,6 +7,11 @@ import { SubscriptionList } from '../components/SubscriptionList'
 import { BillingMismatchCard } from '../components/BillingMismatchCard'
 import { PageProps } from '@/app/types/app'
 
+import { noIndexMetadata } from '@/app/lib/site'
+
+export const metadata = noIndexMetadata('Subscriptions', '/account/billing/subscriptions')
+
+
 export default async function SubscriptionsPage({ searchParams }: PageProps) {
   const { session, billedEmail, mismatch } = await requireBillingPage(
     searchParams,

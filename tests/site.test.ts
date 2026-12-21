@@ -15,6 +15,8 @@ import {
   canonicalUrl,
   noIndexMetadata,
   pageMetadata,
+  routeCanonical,
+  sectionMetadata,
   staticSitemapUrls,
   structuredData,
 } from '../app/lib/site'
@@ -52,6 +54,26 @@ test('noIndexMetadata is used for private surfaces', () => {
   assert.equal(meta.title, 'Billing')
   assert.equal(meta.robots.index, false)
   assert.equal(meta.robots.follow, false)
+  assert.equal('alternates' in meta, false)
+})
+
+test('noIndexMetadata sets the page canonical when a path is given', () => {
+  const meta = noIndexMetadata('Sign in', '/auth/signin')
+  assert.equal(meta.alternates.canonical, `${SITE_URL}/auth/signin`)
+  assert.equal(meta.openGraph.url, `${SITE_URL}/auth/signin`)
+  assert.equal(meta.robots.index, false)
+})
+
+test('sectionMetadata keeps title and description without a shared canonical', () => {
+  const meta = sectionMetadata({
+    title: 'Custom Domain',
+    description: 'Buy a domain',
+    path: '/labs/domain',
+  })
+  assert.equal(meta.title, 'Custom Domain')
+  assert.equal('alternates' in meta, false)
+  assert.equal('url' in meta.openGraph, false)
+  assert.equal(routeCanonical('/labs/domain/confirm').alternates.canonical, `${SITE_URL}/labs/domain/confirm`)
 })
 
 test('static sitemap includes core public routes and no private ones', () => {
@@ -115,6 +137,9 @@ test('root metadata no longer copies the Next.js nofollow example', () => {
   assert.doesNotMatch(layout, /nocache:\s*true/)
   assert.match(layout, /SITE_TITLE/)
   assert.match(layout, /SITE_DESCRIPTION/)
+  assert.doesNotMatch(layout, /alternates:\s*\{\s*canonical:\s*SITE_URL/)
+  const home = readFileSync(join(repoRoot, 'app/page.tsx'), 'utf8')
+  assert.match(home, /routeCanonical\('\/'\)/)
 })
 
 test('robots.ts points at the sitemap and blocks private prefixes', () => {

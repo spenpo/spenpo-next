@@ -9,6 +9,13 @@ import { redirect } from 'next/navigation'
 import { getProjectDeployments } from '@/app/services/vercel'
 import { DeploymentCard } from '@/app/components/DeploymentCard'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export function generateMetadata({ params }: { params: { appName: string } }) {
+  return routeCanonical(`/products/landing-page/${params.appName}/deployments`)
+}
+
+
 export default async function Deployments({ params }: PageProps) {
   const session = await getServerSession(authOptions)
   let projectDeployments

@@ -5,7 +5,7 @@ import { AuthCard } from '../components/AuthCard'
 import { firstSearchParam } from '@/app/utils/billingAuth'
 import { noIndexMetadata } from '@/app/lib/site'
 
-export const metadata = noIndexMetadata('Unable to sign in')
+export const metadata = noIndexMetadata('Unable to sign in', '/auth/error')
 
 export default function AuthError({ searchParams }: PageProps) {
   const error = firstSearchParam(searchParams.error)

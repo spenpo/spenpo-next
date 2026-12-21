@@ -12,7 +12,7 @@ import { authOptions } from '@/app/constants/api'
 import { firstSearchParam, signInCallbackUrl } from '@/app/utils/billingAuth'
 import { noIndexMetadata } from '@/app/lib/site'
 
-export const metadata = noIndexMetadata('Sign in')
+export const metadata = noIndexMetadata('Sign in', '/auth/signin')
 
 export default async function Signin({ searchParams }: PageProps) {
   const session = await getServerSession(authOptions)

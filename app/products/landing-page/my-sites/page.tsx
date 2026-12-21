@@ -9,7 +9,7 @@ import { Tabs } from '../components/Tabs'
 import { SiteCard } from '@/app/products/components/SiteCard'
 import { noIndexMetadata } from '@/app/lib/site'
 
-export const metadata = noIndexMetadata('My sites')
+export const metadata = noIndexMetadata('My sites', '/products/landing-page/my-sites')
 
 type Metadata = {
   projectName: { vercelApp: string }

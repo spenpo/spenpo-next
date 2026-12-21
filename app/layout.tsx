@@ -28,11 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
       template: '%s | Spencer Pope',
     },
     description: SITE_DESCRIPTION,
-    alternates: { canonical: SITE_URL },
     openGraph: {
       title: SITE_TITLE,
       description: SITE_DESCRIPTION,
-      url: SITE_URL,
       siteName: SITE_NAME,
       locale: 'en_US',
       type: 'website',

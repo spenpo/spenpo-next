@@ -2,6 +2,11 @@ import React from 'react'
 import { Box, Stack, Typography } from '@mui/material'
 import { getProjectVersion } from '@/app/services/github'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/products/landing-page/tos')
+
+
 export default async function Tos() {
   const latestVersionRes = await getProjectVersion('landing-template')
   const packagejson = latestVersionRes.data as unknown as { content: string }

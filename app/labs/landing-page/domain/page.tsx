@@ -9,6 +9,11 @@ import { PageProps } from '@/app/types/app'
 import { SelectDomain } from '@/app/products/components/SelectDomain'
 import { authOptions } from '@/app/constants/api'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/labs/landing-page/domain')
+
+
 export default async function DomainStep({ searchParams }: PageProps) {
   const session = await getServerSession(authOptions)
   if (!session) redirect('/labs/landing-page/design')

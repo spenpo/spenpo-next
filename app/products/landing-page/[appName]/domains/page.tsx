@@ -11,6 +11,13 @@ import { Add } from './components/Add'
 import { Domain, type DomainProps } from './components/Domain'
 import { revalidatePath } from 'next/cache'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export function generateMetadata({ params }: { params: { appName: string } }) {
+  return routeCanonical(`/products/landing-page/${params.appName}/domains`)
+}
+
+
 export default async function Domains({ params }: PageProps) {
   const session = await getServerSession(authOptions)
   let domains

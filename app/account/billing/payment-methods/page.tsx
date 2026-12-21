@@ -13,6 +13,11 @@ import { PaymentMethodsManager } from '../components/PaymentMethodsManager'
 import { BillingMismatchCard } from '../components/BillingMismatchCard'
 import { PageProps } from '@/app/types/app'
 
+import { noIndexMetadata } from '@/app/lib/site'
+
+export const metadata = noIndexMetadata('Payment methods', '/account/billing/payment-methods')
+
+
 export default async function PaymentMethodsPage({ searchParams }: PageProps) {
   const { session, billedEmail, mismatch } = await requireBillingPage(
     searchParams,

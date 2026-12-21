@@ -15,6 +15,11 @@ import { RevalidateBtn } from '@/app/products/components/confirm/RevalidateBtn'
 import { Order } from '@/app/products/types'
 import { recursivelyFetchOrder } from '@/app/products/functions/recursivelyFetchOrder'
 
+import { routeCanonical } from '@/app/lib/site'
+
+export const metadata = routeCanonical('/labs/landing-page/confirm')
+
+
 type Metadata = {
   projectName: { vercelApp: string }
 }

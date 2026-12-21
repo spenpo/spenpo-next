@@ -1,5 +1,5 @@
 import { ShoppingCartContextProvider } from '@/app/context/shoppingCart'
-import { pageMetadata, SITE_DESCRIPTION } from '@/app/lib/site'
+import { sectionMetadata, SITE_DESCRIPTION } from '@/app/lib/site'
 import prisma from '@/app/utils/prisma'
 import { Metadata } from 'next'
 
@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
   })
 
-  return pageMetadata({
+  return sectionMetadata({
     title: product?.name || 'Custom Domain',
     description: product?.description || SITE_DESCRIPTION,
     path: '/labs/domain',
