@@ -12,6 +12,8 @@ export const metadata = pageMetadata({
   path: '/labs',
 })
 
+export const dynamic = 'force-dynamic'
+
 export default async function Products() {
   const products = await prisma.product.findMany({ where: { hide: false } }).then((products) => products.sort((a) => a.name === "Forged SEO" ? -1 : 1))
 

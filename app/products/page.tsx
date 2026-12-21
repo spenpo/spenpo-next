@@ -12,6 +12,8 @@ export const metadata = pageMetadata({
   path: '/products',
 })
 
+export const dynamic = 'force-dynamic'
+
 export default async function Products() {
   const products = await prisma.product.findMany({ where: { hide: false } })
 

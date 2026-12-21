@@ -1,32 +1,24 @@
-import { PrismaClient } from '@prisma/client/edge'
-import { withAccelerate } from '@prisma/extension-accelerate'
+import { PrismaClient } from '@prisma/client'
 
 // Lazy singleton: do not construct PrismaClient while Next is collecting
-// page data. Accelerate standalone shut down 2026-12-01, so prerendering
-// Prisma routes against prisma:// fails the Vercel build. Pair with
-// `export const dynamic = 'force-dynamic'` on Prisma pages.
+// page data, or `next build` loads the query engine before it is needed.
+// Reuse the same client across hot reloads and Vercel warm invocations.
+// Pair with connection_limit=1 on DATABASE_URL for Hostinger's low cap.
 // https://www.prisma.io/docs/orm/more-or-less/help-and-troubleshooting/nextjs-prisma-client-dev-practices
 
-const prismaClientSingleton = () => {
-  return new PrismaClient().$extends(withAccelerate())
-}
+const prismaClientSingleton = () => new PrismaClient()
 
-type AccelerateClient = ReturnType<typeof prismaClientSingleton>
-
-declare const globalThis: {
-  prismaGlobal: AccelerateClient | undefined
-} & typeof global
-
-function getClient(): AccelerateClient {
-  const existing = globalThis.prismaGlobal
+function getClient(): PrismaClient {
+  const existing = globalThis.prisma
   if (existing) return existing
   const created = prismaClientSingleton()
-  globalThis.prismaGlobal = created
+  globalThis.prisma = created
   return created
 }
 
-const prisma = new Proxy({} as AccelerateClient, {
+const prisma = new Proxy({} as PrismaClient, {
   get(_target, prop) {
+    // Avoid looking like a thenable during module evaluation.
     if (prop === 'then') return undefined
     const client = getClient()
     const value = Reflect.get(client, prop, client)
