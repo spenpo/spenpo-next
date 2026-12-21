@@ -106,8 +106,8 @@ export function pageMetadata({
 /** Title and description for a layout that wraps more than one route. Canonicals belong on each page. */
 export function sectionMetadata(input: PageMetadataInput) {
   const meta = pageMetadata(input)
-  const openGraph = { ...meta.openGraph }
-  delete openGraph.url
+  const { url, ...openGraph } = meta.openGraph
+  void url
   return {
     title: meta.title,
     description: meta.description,

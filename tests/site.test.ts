@@ -59,7 +59,9 @@ test('noIndexMetadata is used for private surfaces', () => {
 
 test('noIndexMetadata sets the page canonical when a path is given', () => {
   const meta = noIndexMetadata('Sign in', '/auth/signin')
+  assert.ok(meta.alternates)
   assert.equal(meta.alternates.canonical, `${SITE_URL}/auth/signin`)
+  assert.ok(meta.openGraph && 'url' in meta.openGraph)
   assert.equal(meta.openGraph.url, `${SITE_URL}/auth/signin`)
   assert.equal(meta.robots.index, false)
 })
